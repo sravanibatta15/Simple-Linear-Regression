@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Linear Regression Model</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            display: inline-block;
+        }
+        h1 {
+            font-size: 40px;
+            font-weight: bold;
+            color: black;   /* Changed to black */
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            width: 220px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .graph {
+            margin-top: 30px;
+        }
+        .graph img {
+            width: 500px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Title -->
+        <h1>Simple Linear Regression Model</h1>
+
+        <!-- Input Form -->
+        <form action="/predict" method="post">
+            <label>Years of Experience:</label><br>
+            <input type="number" name="experience" step="0.1" required><br>
+            <button type="submit">Predict</button>
+        </form>
+
+        <!-- Prediction Result -->
+        {% if prediction %}
+        <div class="result">
+            Predicted Salary: ₹ {{ prediction }}
+        </div>
+        {% endif %}
+
+        <!-- Dynamic Graph -->
+        {% if graph_url %}
+        <div class="graph">
+            <h3>Regression Line (Salary vs Experience)</h3>
+            <img src="{{ graph_url }}" alt="Regression Graph">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
