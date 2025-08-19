@@ -66,11 +66,4 @@ In this project, Flask is used to connect the trained model with an HTML fronten
 7. **Save Model** → Store the trained model using `pickle`.  
 8. **Deploy Model** → Use **Flask** with an HTML page to take user input and return predictions.  
 
----
 
-## 🚀 How to Run the Project
-
-### 🔹 1. Clone the Repository
-```bash
-git clone https://github.com/<your-username>/simple-linear-regression.git
-cd simple-linear-regression
